@@ -1,0 +1,6 @@
+{
+  "name": "WiiLab — Wii Remote Tester & Simulator",
+  "description": "Interactive Wii Remote controller tester and 3D simulator with native Bluetooth support via WebHID and raw WebUSB/Zadig HCI passthrough.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
