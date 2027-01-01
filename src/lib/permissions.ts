@@ -1,3 +1,6 @@
+export const GITHUB_REPO_URL = 'https://github.com/grillbz09-gif/Wii-Controller-Tester';
+export const GITHUB_PAGES_URL = 'https://grillbz09-gif.github.io/Wii-Controller-Tester/';
+
 export interface PolicyStatus {
   inIframe: boolean;
   hidAllowed: boolean;
@@ -50,7 +53,13 @@ export function isPermissionsPolicyError(err: unknown): boolean {
   return /permissions?\s*policy|feature policy|disallowed by/i.test(msg);
 }
 
+export const GITHUB_PAGES_SETTINGS_URL = 'https://github.com/grillbz09-gif/Wii-Controller-Tester/settings/pages';
+
 export function getStandaloneUrl(): string {
-  if (typeof window === 'undefined') return '';
-  return window.location.href;
+  return GITHUB_PAGES_URL;
+}
+
+export function isRunningOnGithubPages(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hostname.endsWith('github.io');
 }

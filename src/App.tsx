@@ -19,9 +19,10 @@ import { WebHidWiiTransport } from './lib/webHidTransport';
 import { WebUsbHciWiiTransport } from './lib/webUsbHciTransport';
 import { audioFeedback } from './lib/audioFeedback';
 import {
-  getPermissionsPolicyStatus,
+  GITHUB_REPO_URL,
   getStandaloneUrl,
   isPermissionsPolicyError,
+  isRunningOnGithubPages,
 } from './lib/permissions';
 import {
   DEFAULT_CALIBRATION,
@@ -710,30 +711,27 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            {getPermissionsPolicyStatus().inIframe && (
+            {!isRunningOnGithubPages() && (
               <a
                 href={getStandaloneUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Open WiiLab in a standalone tab to enable WebHID & WebUSB Bluetooth access"
+                title="Open standalone WiiLab site on GitHub Pages (separate from this preview)"
                 className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium whitespace-nowrap text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <ExternalLink className="h-3.5 w-3.5 text-[#0096C7] dark:text-cyan-400" />
                 <span>Open Full Page</span>
               </a>
             )}
-            {!getPermissionsPolicyStatus().inIframe && (
-              <a
-                href={getStandaloneUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Open a new full-page window"
-                className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium whitespace-nowrap text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>Full Page</span>
-              </a>
-            )}
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View source code on GitHub"
+              className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium whitespace-nowrap text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <span>GitHub</span>
+            </a>
             <button
               type="button"
               onClick={() => setSoundOn((v) => !v)}

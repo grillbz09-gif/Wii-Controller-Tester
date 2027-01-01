@@ -15,9 +15,12 @@ import {
 import { isWebHidSupported } from '../lib/webHidTransport';
 import { isWebUsbSupported } from '../lib/webUsbHciTransport';
 import {
+  GITHUB_PAGES_SETTINGS_URL,
+  GITHUB_REPO_URL,
   getPermissionsPolicyStatus,
   getStandaloneUrl,
   isPermissionsPolicyError,
+  isRunningOnGithubPages,
 } from '../lib/permissions';
 import type {
   ConnectionState,
@@ -61,7 +64,7 @@ export function ConnectionHub({
   const policy = getPermissionsPolicyStatus();
   const standaloneUrl = getStandaloneUrl();
   const policyBlocked = !policy.hidAllowed || !policy.usbAllowed || isPermissionsPolicyError(errorMessage);
-  const showFullPageNotice = policy.inIframe || policyBlocked;
+  const showFullPageNotice = !isRunningOnGithubPages() && (policy.inIframe || policyBlocked);
 
   const handleCopyUrl = async () => {
     try {
@@ -85,7 +88,17 @@ export function ConnectionHub({
                 : 'Open full page for native Bluetooth & USB access'}
             </h2>
             <p className="text-xs leading-relaxed text-amber-900/85 dark:text-amber-200/80">
-              Embedded preview iframes restrict <code className="font-mono">hid</code> and <code className="font-mono">usb</code> device APIs for security. Open WiiLab as a standalone browser tab to connect your Wii Remote via WebHID or a Zadig/WinUSB adapter via WebUSB.
+              This preview runs inside a restricted iframe that blocks <code className="font-mono">hid</code> and <code className="font-mono">usb</code>. Click <strong>Open Full Page</strong> to launch the standalone site at{' '}
+              <code className="font-mono text-[11px]">grillbz09-gif.github.io/Wii-Controller-Tester</code> (completely separate from this workspace). If it shows 404, push your changes and set{' '}
+              <a
+                href={GITHUB_PAGES_SETTINGS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-2 hover:text-amber-950 dark:hover:text-amber-100"
+              >
+                GitHub Pages source
+              </a>{' '}
+              to <strong>GitHub Actions</strong>.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -97,6 +110,14 @@ export function ConnectionHub({
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Open Full Page</span>
+            </a>
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-medium text-amber-950 transition-colors hover:bg-amber-100/60 whitespace-nowrap dark:border-amber-800 dark:bg-slate-900 dark:text-amber-200 dark:hover:bg-slate-800"
+            >
+              <span>GitHub</span>
             </a>
             <button
               type="button"
